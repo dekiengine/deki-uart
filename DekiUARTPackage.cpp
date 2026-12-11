@@ -22,7 +22,7 @@ using namespace DekiUart;
 
 extern "C"
 {
-    DEKI_UART_API int DekiUARTEnsureRegistered(void)
+    DEKI_UART_API int DekiUARTEnsureRegistered()
     {
 #ifdef DEKI_EDITOR
         if (s_UARTRegistered)
@@ -37,11 +37,11 @@ extern "C"
 #endif
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetName(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetName()
     {
         return "Deki UART Package";
     }
-    DEKI_PLUGIN_API const char* DekiPluginGetVersion(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetVersion()
     {
 #ifdef DEKI_PACKAGE_VERSION
         return DEKI_PACKAGE_VERSION;
@@ -49,17 +49,17 @@ extern "C"
         return "0.0.0-dev";
 #endif
     }
-    DEKI_PLUGIN_API int DekiPluginInit(void)
+    DEKI_PLUGIN_API int DekiPluginInit()
     {
         return 0;
     }
-    DEKI_PLUGIN_API void DekiPluginShutdown(void)
+    DEKI_PLUGIN_API void DekiPluginShutdown()
     {
         s_UARTRegistered = false;
     }
 
 #ifdef DEKI_EDITOR
-    DEKI_PLUGIN_API int DekiPluginGetComponentCount(void)
+    DEKI_PLUGIN_API int DekiPluginGetComponentCount()
     {
         return ::DekiUARTGetAutoComponentCount();
     }
@@ -68,7 +68,7 @@ extern "C"
         return ::DekiUARTGetAutoComponentMeta(index);
     }
 #else
-    DEKI_PLUGIN_API int DekiPluginGetComponentCount(void)
+    DEKI_PLUGIN_API int DekiPluginGetComponentCount()
     {
         return 0;
     }
@@ -78,7 +78,7 @@ extern "C"
     }
 #endif
 
-    DEKI_PLUGIN_API void DekiPluginRegisterComponents(void)
+    DEKI_PLUGIN_API void DekiPluginRegisterComponents()
     {
 #ifdef DEKI_EDITOR
         DekiUARTEnsureRegistered();
